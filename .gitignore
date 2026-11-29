@@ -33,3 +33,4 @@ models/*.bin
 *.sw?
 .logs/
 SESSION_NOTES.txt
+GAME.txt
