@@ -44,9 +44,9 @@ const App = () => {
   return (
     <AppLayout>
       <Logo />
-      <CharacterSheet />
       {run ? (
         <>
+          <CharacterSheet character={run.player}/>
           <ChatWindow messages={run.messages} participants={run.participants} />
           <ChatInput onSendMessage={handleSendMessage} disabled={isSending} />
         </>
