@@ -90,11 +90,11 @@ const SheetFrame = styled.section`
 
   grid-template-columns:
     minmax(0, 0.9fr)
-    minmax(0, 1.8fr)
-    max-content
-    max-content;
+    minmax(0, 1.5fr)
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
 
-  align-items: start;
+  align-items: stretch;
   gap: clamp(0.75rem, 1.5vw, 1.5rem);
 
   width: 100%;
@@ -107,17 +107,8 @@ const SheetFrame = styled.section`
   border: 0.0625rem solid var(--color-border);
   border-radius: 0.75rem;
 
-  @media (max-width: 64rem) {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 2fr);
-
-    justify-items: stretch;
-  }
-
-  @media (max-width: 36rem) {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
+  @media (max-width: 52rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `
 
@@ -167,6 +158,7 @@ const StatsSection = styled.div`
 
   width: 100%;
   min-width: 0;
+  max-width: 24rem;
 `
 
 const StatHeader = styled.h2`
@@ -182,7 +174,6 @@ const HpBar = styled.div`
   height: 0.55rem;
 
   overflow: hidden;
-
   background-color: var(--color-border);
   border-radius: 999rem;
 `
@@ -208,16 +199,13 @@ const Stats = styled.dl`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  gap: 0.75rem 1.25rem;
+  gap: 0.75rem 1rem;
+
+  width: 100%;
   margin: 0;
   padding-top: 0.5rem;
-
-  min-width: 0;
-
-  @media (max-width: 36rem) {
-    width: 100%;
-  }
 `
+
 
 const Stat = styled.div`
   display: flex;
@@ -250,54 +238,33 @@ const InventorySection = styled.div`
   gap: 0.5rem;
 
   width: 100%;
+  height: 100%;
   min-width: 0;
 
   h2 {
     margin: 0;
-
     color: var(--color-text);
     font-size: 0.9rem;
     font-weight: 600;
-    text-align: center;
-  }
-
-  @media (max-width: 36rem) {
-    width: max-content;
-    max-width: 100%;
   }
 `
 
 const Inventory = styled.div<{ $columns: number }>`
-  --slot-size: clamp(2rem, 2.8vw, 3rem);
+  --slot-size: clamp(2rem, 3.5vw, 3rem);
 
   display: grid;
-
   grid-template-columns:
     repeat(${props => props.$columns}, var(--slot-size));
-
   grid-template-rows: repeat(3, var(--slot-size));
 
   gap: 0.375rem;
-
-  @media (max-width: 64rem) {
-    --slot-size: clamp(2rem, 5vw, 3rem);
-  }
+  margin-top: auto;
+  margin-bottom: auto;
 `
 
 const InventorySlot = styled.div`
-  width: 100%;
   aspect-ratio: 1;
-
   background-color: var(--color-background);
   border: 0.0625rem solid var(--color-border);
   border-radius: 0.35rem;
-
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-
-  &:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface);
-  }
 `
