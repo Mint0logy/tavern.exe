@@ -1,23 +1,12 @@
-import type { Character } from '@tavern/shared'
+import type { PlayerCharacter } from '@tavern/shared'
 import styled from 'styled-components'
 import avatar from '../assets/character_avater_temp.png'
 
 type CharacterSheetProps = {
-    character: Character
+    character: PlayerCharacter
 }
 
-
 const CharacterSheet = ({ character }: CharacterSheetProps) => {
-  const attributes = [
-    { name: 'Siła', value: 3 },
-    { name: 'Zręczność', value: 2 },
-    { name: 'Wytrzymałość', value: 1 },
-    { name: 'Spostrzegawczość', value: 2 },
-    { name: 'Charyzma', value: 0 },
-    { name: 'Wiedza', value: 5 },
-    { name: 'Inteligencja', value: 2 },
-    { name: 'Arkana', value: 1 }
-  ]
 
   const hpPercentage = character.maxHp > 0
     ? Math.min(100, Math.max(0, character.hp / character.maxHp * 100))
@@ -29,15 +18,15 @@ const CharacterSheet = ({ character }: CharacterSheetProps) => {
       <CharacterBio>
         <h1>{character.displayName}</h1>
         <img src={avatar} alt="Player character avatar" />
-        <span>Poziom {character.level}</span>
+        <span>Level {character.level} - Exp: {character.experience}</span>
       </CharacterBio>
 
       <StatsSection>
-        <StatHeader>Statystyki</StatHeader>
+        <StatHeader>Statistics</StatHeader>
 
         <HpBar
           role="progressbar"
-          aria-label="Zdrowie postaci"
+          aria-label="Character helth bar"
           aria-valuenow={character.hp}
           aria-valuemin={0}
           aria-valuemax={character.maxHp}
@@ -50,12 +39,12 @@ const CharacterSheet = ({ character }: CharacterSheetProps) => {
         </HpInfo>
 
         <Stats>
-          {attributes.map(attribute => (
-            <Stat key={attribute.name}>
-              <dt>{attribute.name}</dt>
-              <dd>{attribute.value}</dd>
+            {Object.entries(character.attributes).map(([name, value]) => (
+            <Stat key={name}>
+                <dt>{name.toUpperCase()}</dt>
+                <dd>{value}</dd>
             </Stat>
-          ))}
+            ))}
         </Stats>
       </StatsSection>
 
@@ -70,11 +59,13 @@ const CharacterSheet = ({ character }: CharacterSheetProps) => {
       </InventorySection>
 
       <InventorySection>
-        <h2>Plecak</h2>
+        <h2>Bagpack</h2>
 
         <Inventory $columns={3}>
           {Array.from({ length: 9 }, (_, index) => (
-            <InventorySlot key={index} />
+            <InventorySlot key={index}>
+                {character.inventory[index]}
+            </InventorySlot>
           ))}
         </Inventory>
       </InventorySection>

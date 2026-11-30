@@ -15,6 +15,16 @@ export type Character = {
     maxHp: number
     level: number
     experience: number
+    attributes: {
+        strength: number
+        dexterity: number
+        knowledge: number
+        intelligence: number
+        charisma: number
+        perception: number
+        arcana: number
+        endurance: number
+    }
 }
 
 export type NpcCharacter = Character & {
@@ -38,7 +48,7 @@ export type Participant = {
 
 export type Run = {
     id: string
-    player: Character
+    player: PlayerCharacter
     participants: Character[]
     messages: ChatMessage[]
     sceneMode: SceneMode

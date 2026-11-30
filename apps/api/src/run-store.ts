@@ -1,18 +1,29 @@
 import { randomUUID } from 'node:crypto'
-import type { Character, Run, ChatMessage } from '@tavern/shared'
+import type { Character, Run, ChatMessage, PlayerCharacter } from '@tavern/shared'
 
 export class RunStore {
     private readonly runs = new Map<string, Run>()
 
     createRun(): Run {
-        const player: Character = {
+        const player: PlayerCharacter = {
             id: 'player',
             kind: 'player',
             displayName: 'Ty',
-            hp: 20,
-            maxHp: 20,
             level: 1,
-            experience: 0
+            experience: 0,
+            attributes: {
+                strength: 2,
+                dexterity: 0,
+                knowledge: 1,
+                intelligence: 3,
+                charisma: 1,
+                perception: -2,
+                arcana: 3,
+                endurance: 0,
+            },
+            hp: 12,
+            maxHp: 12,
+            inventory: ['a', 'b', 'c', 'd','e','f','g','h', 'i'],
         } 
 
         const run: Run = {
@@ -28,6 +39,16 @@ export class RunStore {
                     maxHp: 40,
                     level: 1,
                     experience: 0,
+                    attributes: {
+                        strength: 4,
+                        dexterity: 1,
+                        knowledge: 3,
+                        intelligence: 0,
+                        charisma: 5,
+                        perception: 2,
+                        arcana: 1,
+                        endurance: 2,
+                    },
                 },
             ],
             messages: [
