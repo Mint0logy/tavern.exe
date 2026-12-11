@@ -70,6 +70,10 @@ const server = createServer(async (req, res) => {
                 res.statusCode = 404
                 res.end('Run not found')
             }
+            else if (result.reason === 'invalid-content') {
+                res.statusCode = 400
+                res.end('Message cannot be empty')
+            }
             else {
                 res.statusCode = 500
 
