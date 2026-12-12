@@ -39,7 +39,7 @@ const CharacterSheet = ({ character }: CharacterSheetProps) => {
         </HpInfo>
 
         <Stats>
-            {Object.entries(character.attributes).map(([name, value]) => (
+            {Object.entries(character.effectiveAttributes).map(([name, value]) => (
             <Stat key={name}>
                 <dt>{name.toUpperCase()}</dt>
                 <dd>{value}</dd>
