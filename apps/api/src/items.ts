@@ -1,3 +1,5 @@
+import type { Character } from "@tavern/shared"
+
 type ItemBase = {
     id: string
     name: string
@@ -8,22 +10,29 @@ type ItemBase = {
 }
 
 type DmgTypeRange = {
-    type: 'slashing' | 'piercing' | 'bludgeoning'
+    type: 'slashing' | 'piercing' | 'bludgeoning' | 'fire' | 'water' | 'nature' | 'death'
     min: number
     max: number
 }
 
 type StatToChange = {
-    attribute: string
+    attribute: keyof Character['attributes']
     value: number
 }
 
 type ItemWeapon = ItemBase & {
     damage: DmgTypeRange[]
+    attackAttribute: keyof Character['attributes']
+    kind: 'onehand' | 'twohand'
 }
 
 type ItemArmor = ItemBase & {
     kind: 'armor'
+    armor: number
+}
+
+type ItemShield = ItemBase & {
+    kind: 'offhand'
     armor: number
 }
 
@@ -42,7 +51,9 @@ type ItemConsumable = ItemBase & {
     effect: string
 }
 
-const items: Record<string, ItemWeapon | ItemArmor | ItemAmulet | ItemRing | ItemConsumable> = {
+type Item = ItemWeapon | ItemArmor | ItemShield | ItemAmulet | ItemRing | ItemConsumable
+
+export const items: Record<string, Item> = {
         iron_sword: {
             id: 'iron_sword',
             name: 'Żelazny miecz',
@@ -50,6 +61,7 @@ const items: Record<string, ItemWeapon | ItemArmor | ItemAmulet | ItemRing | Ite
             icon: 'iron_sword',
             rarity: 'common',
             kind: 'onehand',
+            attackAttribute: 'strength',
             damage: [
                 { type: 'slashing', min: 2, max: 5 },
             ],
@@ -63,4 +75,47 @@ const items: Record<string, ItemWeapon | ItemArmor | ItemAmulet | ItemRing | Ite
             kind: 'armor',
             armor: 2,
         },
+        wooden_shield: {
+            id: 'wooden_shield',
+            name: 'Drewniana Tarcza',
+            description: 'Prosta drewniana tarcza, pewnie rozpadnie sie po mocniejszym ciosie',
+            icon: 'iron_sword',
+            rarity: 'common',
+            kind: 'offhand',
+            armor: 1,
+        },
+        iron_fire_sword: {
+            id: 'iron_fire_sword',
+            name: 'Ognisty zelazny miecz',
+            description: 'Zwykly zelazny miecz, ale zadje sie byc pokryty cienka warstwa plomieni',
+            icon: 'iron_sword',
+            rarity: 'uncommon',
+            kind: 'onehand',
+            attackAttribute: 'strength',
+            damage:[
+                {type: 'slashing', min: 2, max: 5},
+                {type: 'fire', min: 1, max: 3},
+            ],
+        },
+        ring_of_rat_strength: {
+            id: 'ring_of_rat_strength',
+            name: 'Pierscien szczurzej sily',
+            description: 'Ten pierscien zapewnie sile dorodnego szczura',
+            icon: 'iron_sword',
+            rarity: 'uncommon',
+            kind: 'ring',
+            statsChange: [
+                {attribute: 'strength', value: -1}
+            ]
+        }
+}
+
+export type ItemInstance = {
+    id: string
+    definitionId: string
+}
+
+export const getItemById = (id: string): Item | undefined =>{
+    if (!Object.hasOwn(items, id)) { return undefined}
+    return items[id]
 }
