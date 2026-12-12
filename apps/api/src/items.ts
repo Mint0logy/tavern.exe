@@ -1,7 +1,5 @@
-import type { Character, ItemInstance } from "@tavern/shared"
-import { Console } from "node:console"
+import type { PlayerCharacter, ItemInstance } from "@tavern/shared"
 import { randomUUID } from "node:crypto"
-import { get } from "node:http"
 
 type ItemBase = {
     name: string
@@ -18,13 +16,13 @@ type DmgTypeRange = {
 }
 
 type StatToChange = {
-    attribute: keyof Character['attributes']
+    attribute: keyof PlayerCharacter['effectiveAttributes']
     value: number
 }
 
 type ItemWeapon = ItemBase & {
     damage: DmgTypeRange[]
-    attackAttribute: keyof Character['attributes']
+    attackAttribute: keyof PlayerCharacter['effectiveAttributes']
     kind: 'onehand' | 'twohand'
 }
 

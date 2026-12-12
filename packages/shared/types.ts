@@ -1,8 +1,3 @@
-export type ItemInstance = {
-    id: string
-    definitionId: string
-}
-
 export type CharacterKind = 'player' | 'npc'
 export type SceneMode = 'dialogue' | 'event'
 
@@ -20,7 +15,7 @@ export type Character = {
     maxHp: number
     level: number
     experience: number
-    attributes: {
+    baseAttributes: {
         strength: number
         dexterity: number
         knowledge: number
@@ -42,7 +37,34 @@ export type NpcCharacter = Character & {
 
 export type PlayerCharacter = Character & {
     kind: 'player'
-    inventory: ItemInstance[]
+    effectiveAttributes: {
+        strength: number
+        dexterity: number
+        knowledge: number
+        intelligence: number
+        charisma: number
+        perception: number
+        arcana: number
+        endurance: number
+    }
+    inventoryCapacity: number
+    inventory: (ItemInstance | null)[]
+    equipment: Equipment
+
+}
+
+export type ItemInstance = {
+    id: string
+    definitionId: string
+}
+
+export type Equipment = {
+    mainHand: ItemInstance | null
+    offHand: ItemInstance | null
+    armor: ItemInstance | null
+    left_ring: ItemInstance | null
+    right_ring: ItemInstance | null
+    amulet: ItemInstance | null
 }
 
 export type Participant = {

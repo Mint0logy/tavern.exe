@@ -12,7 +12,17 @@ export class RunStore {
             displayName: 'Ty',
             level: 1,
             experience: 0,
-            attributes: {
+            baseAttributes: {
+                strength: 2,
+                dexterity: 0,
+                knowledge: 1,
+                intelligence: 3,
+                charisma: 1,
+                perception: -2,
+                arcana: 3,
+                endurance: 0,
+            },
+            effectiveAttributes: {
                 strength: 2,
                 dexterity: 0,
                 knowledge: 1,
@@ -24,6 +34,7 @@ export class RunStore {
             },
             hp: 12,
             maxHp: 12,
+            inventoryCapacity: 9,
             inventory: [
                 'iron_sword',
                 'leather_armor',
@@ -35,7 +46,17 @@ export class RunStore {
                 if (!instance) throw new Error (`Unknow item definition id, ${definitionId}`)
                 return instance
             }),
-        } 
+            equipment: {
+                mainHand: null,
+                offHand: null,
+                armor: null,
+                left_ring: null,
+                right_ring: null,
+                amulet: null,
+            }
+        }
+        
+        player.inventoryCapacity = this.calculateInventoryCapacity(player.effectiveAttributes['strength'])
 
         const run: Run = {
             id: randomUUID(),
@@ -50,7 +71,7 @@ export class RunStore {
                     maxHp: 40,
                     level: 1,
                     experience: 0,
-                    attributes: {
+                    baseAttributes: {
                         strength: 4,
                         dexterity: 1,
                         knowledge: 3,
@@ -111,4 +132,9 @@ export class RunStore {
         run.messages.push(message)
         return true
     }
+
+    calculateInventoryCapacity (strength: number): number {
+        return Math.min(9, 4 + Math.max(0, strength))
+    }
+
 }
