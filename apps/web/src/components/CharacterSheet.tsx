@@ -64,7 +64,7 @@ const CharacterSheet = ({ character }: CharacterSheetProps) => {
         <Inventory $columns={3}>
           {Array.from({ length: 9 }, (_, index) => (
             <InventorySlot key={index}>
-                {character.inventory[index]}
+                {character.inventory[index]?.definitionId}
             </InventorySlot>
           ))}
         </Inventory>

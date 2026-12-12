@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Character, Run, ChatMessage, PlayerCharacter } from '@tavern/shared'
+import { createItemInstance } from './items.js'
 
 export class RunStore {
     private readonly runs = new Map<string, Run>()
@@ -23,7 +24,17 @@ export class RunStore {
             },
             hp: 12,
             maxHp: 12,
-            inventory: ['a', 'b', 'c', 'd','e','f','g','h', 'i'],
+            inventory: [
+                'iron_sword',
+                'leather_armor',
+                'wooden_shield',
+                'iron_fire_sword',
+                'ring_of_rat_strength',
+            ].map((definitionId) => {
+                const instance = createItemInstance(definitionId)
+                if (!instance) throw new Error (`Unknow item definition id, ${definitionId}`)
+                return instance
+            }),
         } 
 
         const run: Run = {

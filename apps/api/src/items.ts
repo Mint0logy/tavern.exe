@@ -1,4 +1,4 @@
-import type { Character } from "@tavern/shared"
+import type { Character, ItemInstance } from "@tavern/shared"
 import { Console } from "node:console"
 import { randomUUID } from "node:crypto"
 import { get } from "node:http"
@@ -112,11 +112,6 @@ export const createItemInstance = (definitionId: string): ItemInstance | undefin
     if (item === undefined) {return undefined}
     return {id: randomUUID(),definitionId: definitionId }
 } 
-
-export type ItemInstance = {
-    id: string
-    definitionId: string
-}
 
 export const getItemDefinitionById = (definitionId: string): Item | undefined =>{
     if (!Object.hasOwn(items, definitionId)) { return undefined}

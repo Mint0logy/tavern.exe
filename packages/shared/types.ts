@@ -1,3 +1,8 @@
+export type ItemInstance = {
+    id: string
+    definitionId: string
+}
+
 export type CharacterKind = 'player' | 'npc'
 export type SceneMode = 'dialogue' | 'event'
 
@@ -37,7 +42,7 @@ export type NpcCharacter = Character & {
 
 export type PlayerCharacter = Character & {
     kind: 'player'
-    inventory: string[]
+    inventory: ItemInstance[]
 }
 
 export type Participant = {
