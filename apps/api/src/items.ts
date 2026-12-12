@@ -1,7 +1,9 @@
 import type { Character } from "@tavern/shared"
+import { Console } from "node:console"
+import { randomUUID } from "node:crypto"
+import { get } from "node:http"
 
 type ItemBase = {
-    id: string
     name: string
     description: string
     icon: string
@@ -55,7 +57,6 @@ type Item = ItemWeapon | ItemArmor | ItemShield | ItemAmulet | ItemRing | ItemCo
 
 export const items: Record<string, Item> = {
         iron_sword: {
-            id: 'iron_sword',
             name: 'Żelazny miecz',
             description: 'Zwykły miecz z żelaza.',
             icon: 'iron_sword',
@@ -66,8 +67,7 @@ export const items: Record<string, Item> = {
                 { type: 'slashing', min: 2, max: 5 },
             ],
         },
-        lether_armor: {
-            id: 'lether_armor',
+        leather_armor: {
             name: 'Skórzany pancerz',
             description: 'Prosta skórzana zbroja',
             icon: 'iron_sword',
@@ -76,7 +76,6 @@ export const items: Record<string, Item> = {
             armor: 2,
         },
         wooden_shield: {
-            id: 'wooden_shield',
             name: 'Drewniana Tarcza',
             description: 'Prosta drewniana tarcza, pewnie rozpadnie sie po mocniejszym ciosie',
             icon: 'iron_sword',
@@ -85,7 +84,6 @@ export const items: Record<string, Item> = {
             armor: 1,
         },
         iron_fire_sword: {
-            id: 'iron_fire_sword',
             name: 'Ognisty zelazny miecz',
             description: 'Zwykly zelazny miecz, ale zadje sie byc pokryty cienka warstwa plomieni',
             icon: 'iron_sword',
@@ -98,7 +96,6 @@ export const items: Record<string, Item> = {
             ],
         },
         ring_of_rat_strength: {
-            id: 'ring_of_rat_strength',
             name: 'Pierscien szczurzej sily',
             description: 'Ten pierscien zapewnie sile dorodnego szczura',
             icon: 'iron_sword',
@@ -110,12 +107,18 @@ export const items: Record<string, Item> = {
         }
 }
 
+export const createItemInstance = (definitionId: string): ItemInstance | undefined => {
+    const item = getItemDefinitionById(definitionId)
+    if (item === undefined) {return undefined}
+    return {id: randomUUID(),definitionId: definitionId }
+} 
+
 export type ItemInstance = {
     id: string
     definitionId: string
 }
 
-export const getItemById = (id: string): Item | undefined =>{
-    if (!Object.hasOwn(items, id)) { return undefined}
-    return items[id]
+export const getItemDefinitionById = (definitionId: string): Item | undefined =>{
+    if (!Object.hasOwn(items, definitionId)) { return undefined}
+    return items[definitionId]
 }
