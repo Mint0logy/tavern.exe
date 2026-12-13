@@ -63,7 +63,7 @@ const CharacterSheet = ({ character }: CharacterSheetProps) => {
 
         <Inventory $columns={3}>
           {Array.from({ length: 9 }, (_, index) => (
-            <InventorySlot key={index}>
+            <InventorySlot key={index} $locked={index >= character.inventoryCapacity}>
                 {character.inventory[index]?.definitionId}
             </InventorySlot>
           ))}
@@ -253,9 +253,10 @@ const Inventory = styled.div<{ $columns: number }>`
   margin-bottom: auto;
 `
 
-const InventorySlot = styled.div`
+const InventorySlot = styled.div<{ $locked?: boolean }>`
   aspect-ratio: 1;
   background-color: var(--color-background);
   border: 0.0625rem solid var(--color-border);
   border-radius: 0.35rem;
+  opacity: ${props => props.$locked ? 0.35 : 1};
 `
